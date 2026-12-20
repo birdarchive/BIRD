@@ -1,1 +1,96 @@
 # BIRD
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIRD // ARCHIVE 001</title>
+<style>
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: monospace;
+  overflow-x: hidden;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#archive {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+#screen {
+  text-align: center;
+}
+#bird {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+#play, #replay {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 12px 38px;
+  font: inherit;
+  letter-spacing: 4px;
+  cursor: pointer;
+}
+#final {
+  display: none;
+}
+#name {
+  font-size: 48px;
+  letter-spacing: 12px;
+  margin-bottom: 28px;
+}
+</style>
+</head>
+<body>
+
+<div id="screen">
+  <div id="bird">𓅃</div>
+  <button id="play">PLAY</button>
+</div>
+
+<div id="final">
+  <div id="name">BIRD</div>
+  <button id="replay">REPLAY</button>
+</div>
+
+<div id="archive">ARCHIVE 001</div>
+
+<script>
+const screen = document.getElementById("screen");
+const finalScreen = document.getElementById("final");
+const play = document.getElementById("play");
+const replay = document.getElementById("replay");
+
+function start() {
+  screen.style.display = "none";
+  finalScreen.style.display = "block";
+}
+
+play.addEventListener("click", start);
+replay.addEventListener("click", () => {
+  finalScreen.style.display = "none";
+  screen.style.display = "block";
+});
+</script>
+
+</body>
+</html>
